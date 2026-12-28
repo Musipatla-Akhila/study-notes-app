@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Notes Organizer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="top">
+        <h1>Study Notes</h1>
+        <form method="post" action="{{ url_for('logout') }}">
+          <button class="btn grey">Log out</button>
+        </form>
+        <button class="btn" id="newBtn">+ New Concept</button>
+        <input id="search" type="search" placeholder="Search topics or notes..." aria-label="Search">
+      </div>
+      <nav id="list"></nav>
+    </aside>
+    <main>
+      <div class="card">
+        <div id="reader"></div>
+        <form id="editor" hidden>
+          <h2 id="formTitle"></h2>
+          <input id="heading" placeholder="Heading" aria-label="Heading" maxlength="255" required>
+          <textarea id="content" placeholder="Write your notes and examples here..." aria-label="Notes" required></textarea>
+          <div class="row end">
+            <button type="button" class="btn grey" id="cancelBtn">Cancel</button>
+            <button class="btn">Save</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

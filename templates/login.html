@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Study Notes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="auth">
+    <form class="auth-card" method="post">
+      <h1>Study Notes</h1>
+      {% if error %}<p class="error">{{ error }}</p>{% endif %}
+      <input name="username" placeholder="Username" aria-label="Username" autocomplete="username" required autofocus>
+      <input name="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+      <button class="btn">Log in</button>
+      <p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </form>
+  </div>
+</body>
+</html>
